@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<title>Collection — Roch n'Roll</title>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="bonus.css">
+</head>
+<body>
+
+<main class="page">
+
+  <!-- ================= ENTÊTE + POINTS ================= -->
+  <header class="hb" id="top">
+    <img src="assets/logo.png" alt="Roch n'Roll" class="logo">
+    <ul class="nav">
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="carte.html">Carte</a></li>
+      <li><a class="user" href="bonus.html" aria-current="page" aria-label="Bonus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 20.5c.4-4.5 3.3-7 8-7s7.6 2.5 8 7v1H4z"/></svg></a></li>
+    </ul>
+
+    <img class="fs f1" src="assets/etoile-jaune.png" alt="">
+    <img class="fs f2" src="assets/etoile-bleu.png" alt="">
+    <img class="fs f3" src="assets/etoile-orange.png" alt="">
+
+    <h1 class="b-title rv" style="--d:.1s" aria-label="Mes cailloux"><span>Mes</span>cailloux</h1>
+    <p class="b-tag rv" style="--d:.3s">Un par lieu, un par jour. Tu viens-tu?</p>
+    <aside class="rock-balance rv" style="--d:.35s" aria-label="Solde de cailloux">
+      <strong id="rock-balance">0</strong>
+      <span><b>cailloux</b></span>
+    </aside>
+    <nav class="jump rv" style="--d:.45s" aria-label="Sections de la page">
+      <a href="#collection">Collection</a><a href="#calendrier">Calendrier</a><a href="#recompenses">Rabais</a>
+    </nav>
+
+    <aside class="mini-profile rv" style="--d:.35s" aria-label="Profil fictif">
+      <div class="profile-heading">
+        <span class="profile-avatar" aria-hidden="true">
+          <span id="profile-initials">AE</span>
+          <img id="profile-avatar-image" alt="" hidden>
+        </span>
+        <div><p class="profile-k">Profil fictif</p><h2>Alex Exemple</h2></div>
+      </div>
+      <dl class="profile-fields">
+        <div><dt>Prénom</dt><dd id="profile-first-name">Alex</dd></div>
+        <div><dt>Nom</dt><dd id="profile-last-name">Exemple</dd></div>
+        <div><dt>Adresse</dt><dd id="profile-address">123 rue Imaginaire, Saint-Roch</dd></div>
+        <div><dt>Téléphone</dt><dd id="profile-phone">418-555-0137</dd></div>
+        <div><dt>Mot de passe</dt><dd aria-label="Censuré">••••••••••</dd></div>
+      </dl>
+      <div class="profile-actions">
+        <button class="profile-edit-btn" id="edit-profile" type="button">Modifier le profil</button>
+        <button class="profile-edit-btn" id="edit-profile-icon" type="button">Modifier l’icône</button>
+        <button class="profile-edit-btn" id="reset-profile-icon" type="button" hidden>Réinitialiser l’icône</button>
+      </div>
+      <input id="profile-icon-input" type="file" accept="image/*" hidden>
+    </aside>
+  </header>
+
+  <!-- ================= 01 · COLLECTION (étagère) ================= -->
+  <section class="sec s-col" id="collection" aria-labelledby="h-col">
+    <div class="sec-head">
+      <div class="rv"><span class="num"></span><h2 id="h-col">Ma collection</h2></div>
+    </div>
+
+    <div class="shelf rv" style="--d:.2s" id="shelf" tabindex="0" aria-label="Étagère de cailloux. Flèches gauche et droite pour parcourir.">
+      <div class="track" id="track"></div>
+    </div>
+
+    <div class="detail rv" style="--d:.3s">
+      <button class="arr" id="sp-prev" type="button" aria-label="Caillou précédent">&larr;</button>
+      <div class="dt" id="detail" aria-live="polite">
+        <h3 id="dt-name"></h3>
+        <p class="dt-place" id="dt-place"></p>
+        <p class="dt-meta" id="dt-meta"></p>
+      </div>
+      <button class="arr" id="sp-next" type="button" aria-label="Caillou suivant">&rarr;</button>
+    </div>
+
+  </section>
+
+  <!-- ================= 02 · CALENDRIER ================= -->
+  <section class="sec s-cal" id="calendrier" aria-labelledby="h-cal">
+    <i class="orb o-teal" aria-hidden="true"></i>
+    <i class="orb o-yellow" aria-hidden="true"></i>
+    <i class="orb o-orange" aria-hidden="true"></i>
+
+    <div class="sec-head cal-title">
+      <div class="rv"><span class="num"></span><h2 id="h-cal">Calendrier</h2></div>
+    </div>
+
+    <div class="board rv" style="--d:.15s">
+      <div class="cal-head">
+        <button class="nv" id="m-prev" aria-label="Mois précédent" type="button">&#8249;</button>
+        <h3 id="m-title" aria-live="polite"></h3>
+        <button class="nv" id="m-next" aria-label="Mois suivant" type="button">&#8250;</button>
+      </div>
+      <div class="wk" aria-hidden="true"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+      <div class="grid" id="grid"></div>
+      <p class="hint" id="cal-hint"></p>
+    </div>
+  </section>
+
+  <!-- ================= 03 · RABAIS & COUPONS ================= -->
+  <section class="sec s-rew" id="recompenses" aria-labelledby="h-rew">
+    <div class="sec-head">
+      <div class="rv"><span class="num"></span><h2 id="h-rew">Rabais &amp; coupons</h2></div>
+      <p class="rew-pts rv" style="--d:.15s" id="rew-h"></p>
+    </div>
+
+    <div class="mile rv" style="--d:.2s" aria-hidden="true">
+      <div class="m-line"><i id="m-fill"></i></div>
+      <ol class="m-marks" id="m-marks"></ol>
+    </div>
+
+    <div id="coupons-wrap" hidden>
+      <h3 class="sub">Mes coupons</h3>
+      <div class="coupons" id="coupons"></div>
+    </div>
+    <h3 class="sub rv">À échanger</h3>
+    <div class="rewards" id="rewards"></div>
+    <p class="hint">Vos coupons sont enregistrer sur votre profil.</p>
+  </section>
+
+  <button class="fab-scan" id="fab-scan" type="button" aria-label="Scanner un QR code avec la caméra" title="Scanner un QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></button>
+
+  <div class="marquee"><span>Renouvelle ta ville et profites des differentes annonces pour trouver ton evenement phare, sors en securite et surtout n'oublies pas les rabais&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+</main>
+
+<!-- ======== Scanner ======== -->
+<dialog id="scan" aria-label="Scanner un QR code">
+  <div class="sc-wrap">
+    <video id="sc-video" playsinline muted></video>
+    <div class="sc-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <button class="sc-x" type="button" data-close aria-label="Fermer le scanner">&times;</button>
+    <div class="sc-bottom">
+      <p class="sc-msg" id="sc-msg" role="status" aria-live="polite">Ouverture de la caméra…</p>
+      <form class="sc-manual" id="sc-form" autocomplete="off">
+        <input id="sc-code" type="text" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="Pas de caméra? Entre un code (ex. clocher)" aria-label="Code du caillou">
+        <button type="submit">OK</button>
+      </form>
+      <button class="sc-demo" id="sc-demo" type="button">Simuler un scan (démo)</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ======== Caillou trouvé / détail ======== -->
+<dialog id="found" aria-labelledby="fd-name">
+  <div class="fd-card">
+    <button class="fd-x" type="button" data-close aria-label="Fermer">&times;</button>
+    <div class="fd-stage"><div class="fd-rock" id="fd-rock"></div></div>
+    <p class="fd-tag" id="fd-tag"></p>
+    <h2 id="fd-name"></h2>
+    <p class="fd-place" id="fd-place"></p>
+    <button class="btn" type="button" data-close id="fd-ok">Super!</button>
+  </div>
+</dialog>
+
+<dialog id="profile-edit" aria-labelledby="profile-edit-title">
+  <form class="profile-form" id="profile-form">
+    <button class="fd-x" type="button" data-close aria-label="Fermer">&times;</button>
+    <p class="profile-k">Profil fictif</p>
+    <h2 id="profile-edit-title">Modifier le profil</h2>
+    <label>Prénom<input name="firstName" id="edit-first-name" required maxlength="50"></label>
+    <label>Nom<input name="lastName" id="edit-last-name" required maxlength="50"></label>
+    <label>Adresse fictive<input name="address" id="edit-address" required maxlength="120"></label>
+    <label>Téléphone fictif<input name="phone" id="edit-phone" type="tel" required maxlength="30"></label>
+    <div class="profile-form-actions">
+      <button class="profile-cancel" type="button" data-close>Annuler</button>
+      <button class="btn" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="rocks.js"></script>
+<script src="bonus.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roch n'Roll — St-Roch</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <main class="page">
+      <!-- ================= HERO ================= -->
+      <header class="hero reveal" id="accueil">
+        <img src="assets/logo.png" alt="Roch n'Roll" class="logo" />
+        <ul class="nav">
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="carte.html">Carte</a></li>
+          <li>
+            <a class="user" href="bonus.html" aria-label="Bonus"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="7.5" r="4" />
+                <path d="M4 20.5c.4-4.5 3.3-7 8-7s7.6 2.5 8 7v1H4z" /></svg
+            ></a>
+          </li>
+        </ul>
+
+        <!-- ombre orange : monte derrière l'église -->
+        <div class="shadow sh-church">
+          <img class="up" src="assets/bgorange.png" alt="" />
+        </div>
+        <div class="church-photo slide B" style="--d: 0.45s">
+          <img src="assets/eglise.png" alt="L'église Saint-Roch" />
+        </div>
+
+        <h1 aria-label="St Roch">
+          <span class="slide L" style="--d: 0.1s">St</span>
+          <span class="slide L" style="--d: 0.3s">Roch</span>
+        </h1>
+        <p class="tag slide B" style="--d: 0.9s">Tu viens-tu?</p>
+      </header>
+
+      <div class="marquee">
+        <span
+          >Renouvelle ta ville et profites des differentes annonces pour trouver
+          ton evenement phare, sors en securite et surtout n'oublies pas les
+          rabais&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span
+        >
+      </div>
+
+      <!-- ================= ÉVÉNEMENTS ================= -->
+      <section class="events" id="carte">
+        <div class="burst slide R">
+          <img class="outline" src="assets/vect2.png" alt="" />
+          <img src="assets/vect1.png" alt="" />
+          <h2>Evenements<br />a venir</h2>
+        </div>
+
+        <div class="event-squares" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </div>
+        <figure class="pola p1 slide L">
+          <span class="addr">130 boul. Charest Est</span
+          ><img
+            class="photo"
+            src="assets/photo2.jpeg"
+            alt="Marché de créateurs"
+          />
+        </figure>
+        <figure class="pola p2 slide B" style="--d: 0.15s">
+          <img class="photo" src="assets/photo1.jpeg" alt="Concert" /><span
+            class="addr"
+            >151-A Rue Saint-François Est</span
+          >
+        </figure>
+        <figure class="pola p3 slide R" style="--d: 0.3s">
+          <span class="addr">247 rue Saint-Vallier Est</span
+          ><img class="photo" src="assets/photo3.jpeg" alt="Friperie vintage" />
+        </figure>
+        <span class="star s1 pop" style="--d: 0.7s">10.09</span>
+        <span class="star s2 pop" style="--d: 0.85s">22.09</span>
+        <span class="star s3 pop" style="--d: 1s">02.10</span>
+
+        <article class="card slide R" style="--d: 0.2s">
+          <div>
+            <h3>Soiree festive</h3>
+            <p>
+              Une soirée pour découvrir les talents du quartier, danser et
+              rencontrer les gens de Saint-Roch.
+            </p>
+            <p>
+              Musique locale, ambiance festive et entrée libre. Rendez-vous dès
+              19 h!
+            </p>
+          </div>
+        </article>
+
+        <div class="purple"></div>
+        <div class="orange"></div>
+        <div class="gris"></div>
+        <article class="expo slide L">
+          <h3>Expositions</h3>
+          <p>
+            La Galerie Vitrine accueille les artistes d’ici pour une nouvelle
+            expo photo inspirée des rues du quartier.
+          </p>
+          <p>
+            Vernissage jeudi soir, entrée gratuite et discussion avec les
+            artistes. Tout le monde est bienvenu.
+          </p>
+        </article>
+
+        <div class="roll slide R" aria-hidden="true">Roll<i>!</i></div>
+      </section>
+
+      <!-- ================= LES PLUS POPULAIRES ================= -->
+      <section class="popular reveal" id="chat">
+        <!-- ombre jaune qui monte derrière les bâtiments en gris -->
+        <div class="shadow sh-city">
+          <img class="up" src="assets/bgjaune.png" alt="" />
+        </div>
+        <img class="buildings" src="assets/ville.png" alt="" />
+
+        <h2 class="slide L"><span>Les plus populaires</span></h2>
+
+        <article class="tweet t1 slide L" style="--d: 0.1s">
+          <div class="who">
+            <div class="avatar"></div>
+            <div><b>Marché Saint-Roch</b><small>@marche_st_roch</small></div>
+          </div>
+          <p class="post">
+            Le marché des créateurs est de retour samedi au 130 boul. Charest
+            Est! Céramique, bijoux et sérigraphies au rendez-vous.<br />Viens
+            découvrir les talents d’ici.<br />De 10 h à 16 h, entrée libre!
+          </p>
+          <div class="reply">
+            <time>10:34</time><b>Léa</b><em>@lea_cer</em>
+            <p>Mon kiosque sera près de l’entrée, passe me voir!</p>
+          </div>
+          <div class="reply">
+            <time>10:38</time><b>Jules</b><em>@jules_en_ville</em>
+            <p>Parfait, j’y serai avec des amis.</p>
+          </div>
+        </article>
+        <article class="tweet t2 slide R" style="--d: 0.25s">
+          <div class="who">
+            <div class="avatar"></div>
+            <div><b>Studio Roch</b><small>@studio_roch</small></div>
+          </div>
+          <p class="post">
+            La jam ouverte revient mercredi! Apporte ton instrument ou viens
+            simplement écouter.<br />20 h, rue du Pont. On fournit la
+            batterie.<img
+              class="media"
+              src="assets/ville1.png"
+              alt="Rue de Saint-Roch"
+            />
+          </p>
+          <div class="reply">
+            <time>10:42</time><b>Sam</b><em>@sam_bass</em>
+            <p>Est-ce qu’il reste une place pour la basse?</p>
+          </div>
+          <div class="reply">
+            <time>10:45</time><b>Studio Roch</b>
+            <p>Oui, il y a encore de la place. À mercredi!</p>
+          </div>
+        </article>
+        <article class="tweet t3 slide B" style="--d: 0.4s">
+          <div class="who">
+            <div class="avatar"></div>
+            <div><b>Stella Vintage</b><small>@friperie_stella</small></div>
+          </div>
+          <p class="post">
+            Soirée friperie vendredi! On sort nos trouvailles d’automne et on
+            garde la boutique ouverte jusqu’à 21 h.<br />247 rue Saint-Vallier
+            Est. Passe fouiller, on t’attend!
+          </p>
+          <div class="reply">
+            <time>10:51</time><b>Camille</b><em>@camille_m</em>
+            <p>J’adore vos sélections, je passerai après le travail!</p>
+          </div>
+          <div class="reply">
+            <time>10:56</time><b>Max</b><em>@maxime_r</em>
+            <p>Est-ce que vous prenez les paiements par carte?</p>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <small>&copy; 2026 Roch n’Roll. Tous droits réservés.</small>
+      </footer>
+    </main>
+
+    <script>
+      /* On observe les SECTIONS (pas chaque élément) : un élément décalé hors écran par son
+   animation (translate) serait coupé par l'overflow de la section et ne se déclencherait jamais. */
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            const s = e.target;
+            const visible = e.isIntersecting;
+            s.classList.toggle("in", visible);
+            s.querySelectorAll(".slide, .pop, .reveal").forEach((el) =>
+              el.classList.toggle("in", visible),
+            );
+          }),
+        { threshold: 0.2 },
+      );
+      document
+        .querySelectorAll(".hero, .events, .popular")
+        .forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

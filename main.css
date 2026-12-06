@@ -1,0 +1,2308 @@
+/* ===== Polices locales (assets/) ===== */
+@font-face {
+  font-family: "Luckiest Guy";
+  src: url("assets/luckiest-guy/LuckiestGuy.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jaro";
+  src: url("assets/Jaro/Jaro-Regular-VariableFont_opsz.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "M PLUS 1";
+  src: url("assets/M_PLUS_1/MPLUS1-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Tout est dimensionné en cqw (1cqw = 1% de la largeur de la section) :
+   la mise en page reste fidèle à la maquette à toutes les largeurs d'écran. */
+:root {
+  --cream: #f7efe0;
+  --orange: #f2965f;
+  --teal: #77b2b9;
+  --ink: #1a1a1a;
+  --black: #070707;
+  --lilac: #c4a9e0;
+  --yellow: #ecc45a;
+  --grey: #ececec;
+  --brown: #3d3535;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --display: "Luckiest Guy", Impact, sans-serif;
+  /* gros titres */
+  --head: "Jaro", "Luckiest Guy", Impact, sans-serif;
+  /* sous-titres, nav, dates */
+  --body: "M PLUS 1", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--body);
+  background: var(--ink);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* La page occupe toute la largeur de l'écran ; les sections gardent leurs proportions. */
+.page {
+  width: 100%;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+img {
+  display: block;
+}
+
+.hero,
+.events,
+.popular {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.logo,
+.nav,
+.church-photo,
+.hero h1,
+.tag,
+.burst,
+.burst img,
+.burst h2,
+.pola,
+.addr,
+.star,
+.card,
+.purple,
+.orange,
+.gris,
+.expo,
+.roll,
+.popular h2,
+.tweet {
+  position: absolute;
+}
+
+/* ===== Animations (propriétés individuelles : translate/rotate/scale ne se bloquent pas) ===== */
+.slide {
+  opacity: 0;
+  translate: var(--tx, 0) var(--ty, 0);
+  transition:
+    translate 1.25s var(--ease) var(--d, 0s),
+    opacity 0.8s ease-out var(--d, 0s);
+}
+
+.L {
+  --tx: -30vw;
+}
+
+.R {
+  --tx: 30vw;
+}
+
+.B {
+  --ty: 8vw;
+}
+
+.slide.in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.pop {
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    scale 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0.6s),
+    opacity 0.3s var(--d, 0.6s);
+}
+
+.pop.in {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Ombres des bâtiments : elles « montent » derrière les bâtiments (slide upwards).
+   Le conteneur .shadow coupe (overflow:hidden), l'image part en dessous et remonte. */
+.shadow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shadow .up {
+  position: absolute;
+  display: block;
+  height: auto;
+  filter: saturate(0.85);
+  /* aligne le PNG sur la palette */
+
+  translate: 0 var(--from, 100%);
+  transition: translate 1.6s var(--ease) var(--d, 0.1s);
+}
+
+.reveal.in .up {
+  translate: 0 0;
+}
+
+/* Positions mesurées sur les maquettes Figma (1cqw = 1% de la largeur de la section).
+   Les images dépassent la section : elle les coupe (overflow:hidden). --from = recul de départ. */
+.sh-church .up {
+  left: 31.25cqw;
+  top: 3.5cqw;
+  width: 90.5cqw;
+  --from: 60%;
+}
+
+.sh-city .up {
+  left: -35.85cqw;
+  top: 11cqw;
+  width: 157cqw;
+  --from: 85%;
+  --d: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .pop {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    transition: none;
+  }
+
+  .shadow .up {
+    translate: 0 0;
+    transition: none;
+  }
+
+  .marquee span {
+    animation: none;
+  }
+
+  .popular h2 span {
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .roll.in {
+    animation: none !important;
+  }
+}
+
+/* ============ HERO ============ */
+.hero {
+  background: var(--cream);
+  aspect-ratio: 1936/1120;
+  overflow: hidden;
+}
+
+.logo {
+  left: 1.1cqw;
+  top: 1.6cqw;
+  width: 3.3cqw;
+  height: 3.3cqw;
+  object-fit: cover;
+}
+
+.nav {
+  left: 32cqw;
+  top: 2.3cqw;
+  display: flex;
+  list-style: none;
+  align-items: center;
+}
+
+.nav li {
+  width: 13cqw;
+}
+
+.nav a {
+  font: 1.25cqw/1 var(--head);
+  color: var(--orange);
+  text-decoration: none;
+  transition: translate 0.3s var(--ease);
+  display: inline-block;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  translate: 0 -0.3cqw;
+  text-decoration: underline;
+}
+
+.nav .user {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    scale 0.2s ease;
+}
+
+.nav .user svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.nav .user::before,
+.nav .user::after {
+  content: none;
+}
+
+.nav .user:hover,
+.nav .user:focus-visible,
+.nav .user[aria-current="page"] {
+  background: transparent;
+  color: var(--orange);
+  text-decoration: none;
+  scale: 1.08;
+}
+
+.church-photo {
+  left: 40%;
+  top: 10.5cqw;
+  width: 60%;
+}
+
+.church-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.hero h1 {
+  left: 1.3cqw;
+  bottom: 0.8cqw;
+  font: 12.2cqw/0.82 var(--display);
+  color: var(--orange);
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.tag {
+  left: 18.7cqw;
+  top: 41.5cqw;
+  font: 2.2cqw/1 var(--head);
+  color: var(--brown);
+  rotate: -8deg;
+  z-index: 2;
+  border-bottom: 0.25cqw solid var(--brown);
+  padding-bottom: 0.4cqw;
+}
+
+/* Bandeau */
+.marquee {
+  background: var(--ink);
+  color: var(--cream);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 1cqw 0;
+  font-size: 1.5cqw;
+  position: relative;
+}
+
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 30s linear infinite;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ============ ÉVÉNEMENTS ============ */
+.events {
+  background: var(--teal);
+  aspect-ratio: 1936/1446;
+  overflow-x: clip;
+  z-index: 2;
+}
+
+.burst {
+  left: 49.6%;
+  top: 0;
+  width: 50.4%;
+  height: 24.4cqw;
+}
+
+.burst img {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.burst .outline {
+  translate: -1.3cqw 1.3cqw;
+}
+
+.burst h2 {
+  right: 1.6cqw;
+  top: 1.6cqw;
+  font: 7.4cqw/1.02 var(--display);
+  color: var(--cream);
+  text-align: right;
+  text-transform: uppercase;
+  rotate: -2deg;
+  white-space: nowrap;
+}
+
+.pola {
+  padding: 0.65cqw;
+  z-index: var(--z);
+  rotate: var(--r);
+  transition:
+    scale 0.25s var(--ease),
+    translate 1.25s var(--ease) var(--d, 0s),
+    opacity 0.8s ease-out var(--d, 0s);
+}
+
+.event-squares {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.event-squares i {
+  position: absolute;
+  display: block;
+  background: var(--orange);
+}
+
+.event-squares i:nth-child(1) {
+  left: 3.84cqw;
+  top: 5.89cqw;
+  width: 24.93cqw;
+  height: 35.78cqw;
+  rotate: 11.67deg;
+}
+
+.event-squares i:nth-child(2) {
+  left: 20.07cqw;
+  top: 17.86cqw;
+  width: 24.22cqw;
+  height: 31.98cqw;
+  rotate: -11.34deg;
+}
+
+.event-squares i:nth-child(3) {
+  left: 40.29cqw;
+  top: 20.25cqw;
+  width: 24.85cqw;
+  height: 33.57cqw;
+  rotate: 6.19deg;
+}
+
+.pola:hover {
+  scale: 1.035;
+  z-index: 10;
+}
+
+.pola::before {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--ox) - var(--ow) / 2);
+  top: calc(50% + var(--oy) - var(--oh) / 2);
+  width: var(--ow);
+  height: var(--oh);
+  background: none;
+  z-index: 0;
+  rotate: var(--or);
+}
+
+.pola::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  z-index: 1;
+}
+
+.pola img.photo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.35s ease;
+}
+
+.pola:hover img.photo {
+  filter: none;
+}
+
+.p1 img.photo {
+  filter: grayscale(0.7);
+}
+
+.p2 img.photo {
+  filter: grayscale(1) brightness(1.55);
+}
+
+.addr {
+  left: 5cqw;
+  top: -1.9cqw;
+  z-index: 2;
+  background: var(--cream);
+  padding: 0.3cqw 0.9cqw;
+  font: 500 1.07cqw var(--body);
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+.p1 {
+  left: 2.49cqw;
+  top: 10.29cqw;
+  width: 23.87cqw;
+  height: 29.04cqw;
+  --r: -5.57deg;
+  --z: 4;
+  --ox: 1.88cqw;
+  --oy: -1.03cqw;
+  --ow: 24.93cqw;
+  --oh: 35.78cqw;
+  --or: 11.67deg;
+}
+
+.p2 {
+  left: 21.07cqw;
+  top: 19.27cqw;
+  width: 24.16cqw;
+  height: 29.87cqw;
+  --r: 8.27deg;
+  --z: 3;
+  --ox: -0.97cqw;
+  --oy: -0.36cqw;
+  --ow: 24.22cqw;
+  --oh: 31.98cqw;
+  --or: -11.34deg;
+}
+
+.p3 {
+  left: 41.45cqw;
+  top: 21.61cqw;
+  width: 24.65cqw;
+  height: 30.74cqw;
+  --r: -9.89deg;
+  --z: 4;
+  --ox: -1.06cqw;
+  --oy: 0.06cqw;
+  --ow: 24.85cqw;
+  --oh: 33.57cqw;
+  --or: 6.19deg;
+}
+
+.p2 .addr {
+  top: auto;
+  bottom: -2.3cqw;
+}
+
+.star {
+  width: 10.5cqw;
+  height: 10.5cqw;
+  background: url("assets/etoile.png") center/100% 100% no-repeat;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: 2cqw/1 var(--head);
+  color: var(--brown);
+}
+
+.s1 {
+  left: 2.8cqw;
+  top: 35cqw;
+  rotate: -8deg;
+}
+
+.s2 {
+  left: 31.8cqw;
+  top: 14.5cqw;
+  rotate: 8deg;
+}
+
+.s3 {
+  left: 51.5cqw;
+  top: 45.5cqw;
+  rotate: -3deg;
+}
+
+.card {
+  left: 60%;
+  top: 33.3%;
+  width: 40%;
+  background: var(--ink);
+  padding: 2.3cqw 0;
+  z-index: 1;
+}
+
+.card div {
+  position: relative;
+  background: var(--cream);
+  padding: 1.5cqw 1.7cqw 1.7cqw 9cqw;
+}
+
+.card h3 {
+  text-transform: uppercase;
+  font: max(3.1cqw, 24px)/1 var(--head);
+  color: var(--brown);
+  margin-bottom: 1.4cqw;
+}
+
+.card p {
+  font-size: max(1.25cqw, 14px);
+  line-height: 1.85;
+  color: #555;
+}
+
+.card p + p {
+  margin: 1.2cqw 0 0 5.8cqw;
+  text-align: center;
+}
+
+.purple,
+.orange,
+.gris {
+  border-radius: 50%;
+}
+
+.purple {
+  left: 0;
+  top: 61.5cqw;
+  width: 21.5cqw;
+  height: 21.5cqw;
+  background: var(--lilac);
+  z-index: 1;
+}
+
+.orange {
+  left: 7.8cqw;
+  top: 52cqw;
+  width: 26.9cqw;
+  height: 26.9cqw;
+  background: var(--orange);
+  z-index: 2;
+}
+
+.gris {
+  left: -2.3cqw;
+  top: 50.2cqw;
+  width: 29.4cqw;
+  height: 25.6cqw;
+  background: var(--grey);
+  z-index: 3;
+}
+
+.expo {
+  left: 3.5cqw;
+  top: 55cqw;
+  width: 39cqw;
+  z-index: 4;
+}
+
+.expo h3 {
+  text-transform: uppercase;
+  font: 3.3cqw/1 var(--head);
+  color: var(--orange);
+  margin-bottom: 0.9cqw;
+}
+
+.expo p {
+  font-size: 1.38cqw;
+  line-height: 1.5;
+  color: #444;
+}
+
+.expo p + p {
+  margin: 0.5cqw 0 0 7.4cqw;
+  text-align: center;
+  width: 36cqw;
+}
+
+.roll {
+  left: 54cqw;
+  top: 58cqw;
+  font: 17cqw/0.85 var(--display);
+  color: var(--cream);
+  text-transform: uppercase;
+  rotate: -3deg;
+  z-index: 4;
+}
+
+.roll.in {
+  animation: roll-levitate 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes roll-levitate {
+  to {
+    transform: translateY(-0.45cqw);
+  }
+}
+
+.roll i {
+  font-style: normal;
+  text-shadow: 1cqw 0.7cqw 0 var(--orange);
+}
+
+/* ============ LES PLUS POPULAIRES ============ */
+.popular {
+  background: var(--ink);
+  aspect-ratio: 1707/1423;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* bâtiments gris : position mesurée sur la maquette */
+.buildings {
+  position: absolute;
+  left: -0.2cqw;
+  top: 15.5cqw;
+  width: 100.3cqw;
+  height: auto;
+}
+
+.popular h2 {
+  left: 6.6cqw;
+  top: 12.8cqw;
+  font: 6.6cqw/1 var(--head);
+  color: var(--cream);
+  text-transform: uppercase;
+  rotate: -7deg;
+  transform-origin: left center;
+  z-index: 5;
+  white-space: nowrap;
+}
+
+.popular h2 span {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+}
+
+.popular h2.in span {
+  animation: typewriter 2.4s steps(19, end) 0.2s both;
+}
+
+@keyframes typewriter {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.popular h2 span::after {
+  content: "";
+  position: absolute;
+  right: -5cqw;
+  bottom: -0.4cqw;
+  width: 5cqw;
+  height: 0.9cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cream) 0 1cqw,
+    var(--teal) 1cqw 1.7cqw
+  );
+}
+
+.tweet {
+  background: var(--black);
+  color: var(--cream);
+  padding: 5.3cqw 2.4cqw 3cqw 2.8cqw;
+  overflow-wrap: anywhere;
+  transition:
+    scale 0.3s var(--ease),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    translate 1.25s var(--ease) var(--d, 0s),
+    opacity 0.8s ease-out var(--d, 0s);
+}
+
+.tweet:hover {
+  scale: 1.012;
+  box-shadow: 0 1cqw 2.5cqw rgba(0, 0, 0, 0.3);
+  background-color: #111;
+  z-index: 6;
+}
+
+.t1 {
+  left: 15.1cqw;
+  top: 22.7cqw;
+  width: 37.1cqw;
+  min-height: 36.1cqw;
+  z-index: 3;
+}
+
+.t2 {
+  padding-right: 0.8cqw;
+  left: 64.6cqw;
+  top: 6.5cqw;
+  width: 35.4cqw;
+  min-height: 31.8cqw;
+  z-index: 3;
+}
+
+.t3 {
+  left: 44.2cqw;
+  top: 48.5cqw;
+  width: 37.1cqw;
+  min-height: 30.1cqw;
+  z-index: 4;
+}
+
+.who {
+  position: relative;
+  display: flex;
+  gap: 1.5cqw;
+  align-items: center;
+  padding-left: 1.2cqw;
+  margin-bottom: 1.6cqw;
+}
+
+.avatar {
+  width: 5cqw;
+  height: 5cqw;
+  border-radius: 50%;
+  background: #d9d9d9;
+  flex: none;
+}
+
+.who b {
+  display: block;
+  font-weight: 400;
+  font-size: 1.4cqw;
+  line-height: 1.5;
+}
+
+.who small {
+  display: block;
+  font-size: 1.4cqw;
+  line-height: 1.5;
+  color: #a9a9a0;
+}
+
+.post {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  position: relative;
+  font-size: 1.4cqw;
+  line-height: 1.45;
+  padding: 0 0 1cqw 1.2cqw;
+  border-bottom: 1px solid var(--cream);
+}
+
+.media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3.2/1;
+  object-fit: cover;
+  border-radius: 0.9cqw;
+  margin-top: 1cqw;
+  transition:
+    filter 0.35s ease,
+    scale 0.35s var(--ease);
+}
+
+.media:hover {
+  filter: brightness(1.1);
+  scale: 1.025;
+}
+
+.reply {
+  position: relative;
+  padding: 0.5cqw 0 0.6cqw 1.8cqw;
+  border-bottom: 1px solid #2d2d2d;
+}
+
+.reply::before {
+  content: "v";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  color: var(--lilac);
+  font-size: 1.1cqw;
+}
+
+.reply time {
+  display: block;
+  color: #777;
+  font-size: 1.1cqw;
+}
+
+.reply b {
+  font-weight: 400;
+  color: var(--lilac);
+  font-size: 1.25cqw;
+}
+
+.reply em {
+  font-style: normal;
+  color: #6d6678;
+  font-size: 1.1cqw;
+  margin-left: 0.4cqw;
+}
+
+.reply p {
+  font-size: 0.85cqw;
+  color: var(--lilac);
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: var(--orange);
+  text-align: center;
+  padding: 1cqw;
+  font-size: 1.5cqw;
+  color: var(--brown);
+}
+
+:focus-visible {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 700px) {
+  .slide,
+  .pop {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  .hero {
+    aspect-ratio: auto;
+    height: clamp(560px, 155vw, 720px);
+  }
+
+  .hero .logo {
+    left: 14px;
+    top: 14px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero .nav {
+    left: auto;
+    right: 14px;
+    top: 23px;
+    gap: clamp(10px, 3.5vw, 18px);
+  }
+
+  .hero .nav li {
+    width: auto;
+  }
+
+  .hero .nav a {
+    font-size: clamp(15px, 4vw, 20px);
+  }
+
+  .hero .nav .user {
+    width: 24px;
+    height: 24px;
+  }
+
+  .church-photo {
+    left: 16%;
+    top: 96px;
+    width: 100%;
+  }
+
+  .hero h1 {
+    left: 12px;
+    bottom: 18px;
+    font-size: clamp(88px, 26vw, 132px);
+  }
+
+  .tag {
+    left: auto;
+    right: 18px;
+    top: auto;
+    bottom: 205px;
+    font-size: 22px;
+    border-bottom-width: 3px;
+    padding-bottom: 5px;
+  }
+
+  .marquee {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+
+  .events {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    aspect-ratio: auto;
+    padding: 18px 16px 36px;
+  }
+
+  .events .burst {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(100%, 440px);
+    height: clamp(165px, 48vw, 220px);
+    flex: none;
+  }
+
+  .events .burst .outline {
+    translate: -8px 8px;
+  }
+
+  .events .burst h2 {
+    right: 10px;
+    top: 12px;
+    font-size: clamp(48px, 15vw, 72px);
+  }
+
+  .events .pola {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(80%, 320px);
+    height: clamp(300px, 90vw, 370px);
+    flex: none;
+    padding: 8px;
+  }
+
+  .events .p2 {
+    margin-bottom: 24px;
+  }
+
+  .events .addr {
+    left: 18px;
+    top: -22px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .events .p2 .addr {
+    top: auto;
+    bottom: -24px;
+  }
+
+  .events .star {
+    display: none;
+  }
+
+  .events .event-squares {
+    display: none;
+  }
+
+  .events .pola::before {
+    background: var(--orange);
+    z-index: 0;
+  }
+
+  .events .card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    padding: 18px 0;
+    flex: none;
+  }
+
+  .events .card div {
+    padding: 18px 20px;
+  }
+
+  .events .card h3,
+  .events .expo h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .events .card p,
+  .events .expo p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .events .card p + p,
+  .events .expo p + p {
+    width: auto;
+    margin: 10px 0 0;
+    text-align: left;
+  }
+
+  .events .purple,
+  .events .orange,
+  .events .gris {
+    display: none;
+  }
+
+  .events .expo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    flex: none;
+  }
+
+  .events .roll {
+    position: relative;
+    left: auto;
+    top: auto;
+    font-size: clamp(90px, 28vw, 150px);
+    align-self: center;
+  }
+
+  .popular {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    aspect-ratio: auto;
+    padding: 52px 16px 180px;
+  }
+
+  .popular .buildings {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    z-index: 0;
+  }
+
+  .popular h2 {
+    position: relative;
+    left: auto;
+    top: auto;
+    align-self: flex-start;
+    max-width: 100%;
+    font-size: clamp(28px, 8vw, 44px);
+    white-space: normal;
+    rotate: -4deg;
+  }
+
+  .popular h2 span::after {
+    right: -20px;
+    bottom: -4px;
+    width: 20px;
+    height: 5px;
+  }
+
+  .popular .tweet {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    min-height: 0;
+    padding: 18px;
+    z-index: 2;
+  }
+
+  .popular .who {
+    gap: 10px;
+    padding-left: 0;
+    margin-bottom: 12px;
+  }
+
+  .popular .avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .popular .who b,
+  .popular .who small {
+    font-size: 14px;
+  }
+
+  .popular .post {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 0 10px;
+  }
+
+  .popular .media {
+    margin-top: 10px;
+  }
+
+  .popular .reply {
+    padding: 8px 0 9px 18px;
+  }
+
+  .popular .reply::before {
+    font-size: 14px;
+  }
+
+  .popular .reply time {
+    font-size: 12px;
+  }
+
+  .popular .reply b {
+    font-size: 14px;
+  }
+
+  .popular .reply em,
+  .popular .reply p {
+    font-size: 13px;
+  }
+
+  footer {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* =====================================================================
+   PAGE CARTE (map page)
+   Layout: [ sidebar 250px ][ vertical ticker 30px ][ map fills the rest ]
+   The place card floats over the map, bottom right.
+   Class prefix "m-" = map page only, so nothing here leaks into the
+   landing page styles above.
+   ===================================================================== */
+
+/* The page never scrolls: the sidebar scrolls on its own, the map is fixed.
+   --sw is the sidebar width, reused by the ticker, the map and the card so
+   they all follow when the sidebar gets narrower on small screens. */
+.m-body {
+  height: 100vh;
+  overflow: hidden;
+  background: var(--cream);
+  --sw: 250px;
+  --shadow-hard: 5px 5px 0 var(--ink); /* "sticker" shadow, no blur */
+}
+
+/* ---------------------------------------------------------------------
+   SIDEBAR
+   --------------------------------------------------------------------- */
+.m-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sw);
+  z-index: 1000; /* above Leaflet panes (max ~1000) */
+  background: var(--cream);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none; /* hide scrollbar, keep scrolling */
+  font-family: var(--head);
+  overscroll-behavior: contain; /* don't scroll the page behind */
+}
+.m-side::-webkit-scrollbar {
+  display: none;
+}
+
+/* Black header with a jagged "torn paper" bottom edge (clip-path polygon). */
+.m-top {
+  position: relative;
+  height: 160px;
+  color: var(--cream);
+  isolation: isolate;
+  --m-top-shape: polygon(
+    0 0, 100% 0, 100% 60%, 92% 68%, 83% 58%, 78% 38%, 75% 83%, 62% 69%,
+    60% 92%, 46% 75%, 43% 89%, 29% 70%, 27% 91%, 13% 72%, 7% 86%, 0 76%
+  );
+}
+.m-top::before,
+.m-top::after {
+  position: absolute;
+  inset: -6px 0 0;
+  background: var(--black);
+  clip-path: var(--m-top-shape);
+  content: "";
+  pointer-events: none;
+}
+.m-top::before {
+  z-index: 0;
+  transform: translateY(6px);
+}
+.m-top::after {
+  z-index: 1;
+  background: var(--black);
+  transform: translateY(3px);
+}
+.m-top-edge {
+  position: absolute;
+  z-index: 2;
+  inset: -3px 0 0;
+  background: var(--black);
+  clip-path: var(--m-top-shape);
+  pointer-events: none;
+}
+.m-top > :not(.m-top-edge) {
+  z-index: 3;
+}
+.m-home {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 3px 9px 3px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.1);
+  font: 14px/1 var(--head);
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.m-home:hover,
+.m-home:focus-visible {
+  color: var(--black);
+  background: var(--cream);
+}
+.m-home:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.m-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: rotate 0.4s var(--ease);
+}
+.m-logo:hover {
+  rotate: -8deg; /* small playful tilt */
+}
+.m-tag {
+  position: absolute;
+  right: 10px;
+  top: 17px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--orange);
+  rotate: -3deg;
+}
+.m-top h1 {
+  position: absolute;
+  left: 12px;
+  top: 54px;
+  font: 52px/1 var(--display);
+  color: var(--cream);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-shadow: 3px 3px 0 var(--orange); /* same offset shadow as .roll on the landing page */
+}
+
+/* ---------------------------------------------------------------------
+   BUDGET SLIDER (two handles)
+   Two stacked <input type=range> share one track.
+   The track is drawn in two layers so the two states look different:
+     ::before = the FULL range, thin, dashed and faded  (NOT selected)
+     ::after  = the SELECTED range, thick and solid     (between handles)
+   ::after reads two custom properties set by JS on .m-range:
+     --lo = position of the left handle  (0% to 100%)
+     --hi = position of the right handle (0% to 100%)
+   --------------------------------------------------------------------- */
+.m-budget {
+  position: relative;
+  margin: 14px 12px 16px;
+  padding: 11px 10px 3px;
+  border: 2px solid var(--orange);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fffaf0, var(--cream));
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.m-budget h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 20px/1 var(--head);
+  color: var(--ink);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.m-budget h2::before {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--cream);
+  content: "$";
+  font: 16px/1 var(--head);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.m-safety {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 9px;
+  margin: 0 12px 18px;
+  padding: 12px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f5d979, var(--yellow));
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.m-safety-icon {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+.m-safety-copy h2 {
+  font: 18px/1.05 var(--head);
+}
+.m-safety-copy p {
+  margin-top: 4px;
+  font: 10px/1.35 var(--body);
+}
+.m-safety-toggle {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  cursor: pointer;
+}
+.m-safety-toggle input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.m-safety-toggle span {
+  position: absolute;
+  inset: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  transition: background 0.2s;
+}
+.m-safety-toggle span::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  content: "";
+  transition: transform 0.2s var(--ease);
+}
+.m-safety-toggle input:checked + span {
+  background: var(--orange);
+  box-shadow: 0 0 10px rgba(255, 146, 85, 0.65);
+}
+.m-safety-toggle input:checked + span::after {
+  transform: translateX(14px);
+}
+.m-safety-toggle input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.m-range {
+  position: relative;
+  margin: 7px 28px 0 12px;
+  height: 36px;
+  --lo: 0%;
+  --hi: 100%;
+}
+/* NOT selected: thin dashed line over the whole width */
+.m-range::before {
+  content: "";
+  position: absolute;
+  left: 9px; /* 9px = half a handle, so the line starts at the handle centre */
+  right: 9px;
+  top: 22px;
+  border-top: 2px dashed var(--orange);
+  opacity: 0.45;
+}
+/* SELECTED: thick solid bar from the left handle to the right handle */
+.m-range::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 20px;
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    transparent 0 var(--lo),
+    var(--orange) var(--lo) var(--hi),
+    transparent var(--hi) 100%
+  );
+  pointer-events: none;
+}
+/* Price labels above the handles. --p (0 to 1) is set by your JS. */
+.m-range output {
+  position: absolute;
+  top: -4px;
+  left: calc(var(--p, 0) * (100% - 18px) + 9px);
+  font: 14px/1.2 var(--head);
+  color: var(--orange);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* Shift each label sideways so the two never overlap when handles are close */
+#blo {
+  translate: -85% 0;
+}
+#bhi {
+  translate: -15% 0;
+}
+
+/* The native inputs are invisible; only their handles ("thumbs") show.
+   pointer-events none on the input + auto on the thumb lets both handles
+   be grabbed even though the inputs overlap. */
+.m-range input {
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.m-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--cream); /* cream ring separates the handle from the bar */
+  background: var(--orange);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 3px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+  cursor: grab;
+  transition: scale 0.2s var(--ease);
+}
+.m-range input::-moz-range-thumb {
+  width: 12px; /* Firefox counts the border outside the size */
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--cream);
+  background: var(--orange);
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 3px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: auto;
+  cursor: grab;
+  transition: scale 0.2s var(--ease);
+}
+.m-range input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+.m-range input:hover::-webkit-slider-thumb,
+.m-range input:focus-visible::-webkit-slider-thumb {
+  scale: 1.2;
+}
+.m-range input:hover::-moz-range-thumb,
+.m-range input:focus-visible::-moz-range-thumb {
+  scale: 1.2;
+}
+.m-range input:focus-visible {
+  outline: none; /* the enlarged handle is the focus indicator */
+}
+
+/* ---------------------------------------------------------------------
+   CATEGORY FILTERS
+   Each category is a coloured band with slanted top and bottom edges
+   (clip-path), overlapping the previous one through a negative margin.
+   Checked vs unchecked must be obvious at a glance:
+     CHECKED   = filled ink box + cream tick, tinted row, bold-ish text
+     UNCHECKED = empty box, no tint, faded text
+   --------------------------------------------------------------------- */
+.m-cat {
+  position: relative;
+  padding: 40px 14px 42px 12px;
+  margin-top: -28px; /* tuck under the previous band's slanted edge */
+  color: var(--ink); /* dark text: cream was unreadable on yellow and lilac */
+}
+.m-cat:first-of-type {
+  margin-top: 0;
+}
+.m-cat h2 {
+  font: 30px/1 var(--head);
+  margin-bottom: 8px;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--ink); /* keeps the cream title readable on every colour */
+}
+.m-cat label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: -8px; /* lets the hover/checked background bleed left of the text */
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.7; /* UNCHECKED: faded */
+  transition:
+    background 0.2s,
+    translate 0.25s var(--ease),
+    opacity 0.2s;
+}
+.m-cat label:hover {
+  translate: 4px 0;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.28);
+}
+/* CHECKED: full strength, darker tint, heavier text.
+   :has() is supported by all current browsers. */
+.m-cat label:has(input:checked) {
+  opacity: 1;
+  font-weight: 700;
+  background: rgba(26, 26, 26, 0.14);
+}
+.m-cat input {
+  appearance: none; /* custom checkbox */
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    scale 0.2s var(--ease);
+}
+.m-cat input:checked {
+  background: var(--ink);
+}
+/* the tick: a rotated L-shaped border */
+.m-cat input:checked::after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 8px;
+  margin: 0 auto;
+  border: solid var(--cream);
+  border-width: 0 2px 2px 0;
+  rotate: 40deg;
+  translate: 0 -1px;
+}
+.m-cat input:active {
+  scale: 0.8; /* tiny press effect */
+}
+.m-cat input:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Slanted band shape shared by all four colours */
+.c-orange,
+.c-teal,
+.c-lilac,
+.c-yellow {
+  clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+}
+.c-orange {
+  background: var(--orange);
+  padding-top: 54px; /* extra room: first band sits under the budget block */
+  padding-bottom: 54px;
+  margin-top: 26px;
+}
+.c-teal {
+  background: var(--teal);
+}
+.c-lilac {
+  background: var(--lilac);
+}
+.c-yellow {
+  background: var(--yellow);
+}
+
+/* ---------------------------------------------------------------------
+   VERTICAL TICKER between sidebar and map
+   Text runs bottom to top (writing-mode + rotate) and drifts down slowly.
+   --------------------------------------------------------------------- */
+.m-vm {
+  position: fixed;
+  left: var(--sw);
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  background: var(--black);
+  overflow: hidden;
+  z-index: 1000;
+}
+.m-vm span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: var(--cream);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  line-height: 30px;
+  opacity: 0.92;
+  animation: m-vm 70s linear infinite;
+}
+@keyframes m-vm {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 100vh;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   MAP (Leaflet)
+   --------------------------------------------------------------------- */
+#map {
+  position: fixed;
+  inset: 0 0 0 calc(var(--sw) + 30px); /* leave room for sidebar + ticker */
+  background: #eee8da; /* shown while tiles load */
+}
+/* Soften the OpenStreetMap tiles: less saturated and slightly warm,
+   so the coloured pins and the teal area stand out. */
+.leaflet-tile-pane {
+  filter: saturate(0.5) sepia(0.2) brightness(1.05) contrast(0.93);
+}
+.m-poly {
+  filter: drop-shadow(
+    0 0 8px rgba(13, 92, 104, 0.4)
+  ); /* glow around the district outline */
+}
+.leaflet-container {
+  font-family: var(--body);
+}
+
+/* Zoom buttons restyled to match the site (cream, ink outline, hard shadow) */
+.leaflet-touch .leaflet-bar,
+.leaflet-bar {
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.leaflet-bar a {
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  background: var(--cream);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--head);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.leaflet-bar a:last-child {
+  border-bottom: 0;
+}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus-visible {
+  background: var(--orange);
+  color: var(--cream);
+}
+.leaflet-control-attribution {
+  background: rgba(
+    247,
+    239,
+    224,
+    0.85
+  ) !important; /* !important: Leaflet sets its own */
+  border-radius: 8px 0 0 0;
+  font-size: 10px;
+}
+.leaflet-bottom.leaflet-left {
+  margin-bottom: 8px;
+}
+
+/* ---------------------------------------------------------------------
+   PINS
+   Classes: k1 orange (to discover), k2 teal (shops), k3 lilac (relax),
+   k4 yellow (transport). JS adds .off when filtered out and .sel when
+   the pin is the open place.
+   --------------------------------------------------------------------- */
+.m-pin {
+  background: none;
+  border: 0;
+}
+.m-pin svg {
+  width: 20px;
+  height: 28px;
+  fill: var(--c); /* colour comes from the kN class below */
+  stroke: var(--cream); /* cream outline keeps pins visible on busy streets */
+  stroke-width: 1.5;
+  paint-order: stroke;
+  filter: drop-shadow(0 2px 2px rgba(26, 26, 26, 0.3));
+  transform-origin: 50% 100%; /* grow from the pin tip, not the centre */
+  transition:
+    scale 0.3s var(--ease),
+    opacity 0.3s,
+    filter 0.3s;
+  animation: m-drop 0.6s var(--ease) var(--dl, 0s) backwards; /* staggered drop-in */
+}
+.m-pin:hover svg {
+  scale: 1.3;
+}
+/* Filtered out: shrink away and stop catching clicks */
+.m-pin.off {
+  pointer-events: none;
+}
+.m-pin.off svg {
+  scale: 0;
+  opacity: 0;
+}
+/* Selected: bigger, dark outline, small bounce */
+.m-pin.sel svg {
+  scale: 1.5;
+  stroke: var(--ink);
+  stroke-width: 2;
+  filter: drop-shadow(0 4px 4px rgba(26, 26, 26, 0.35));
+  animation: m-bounce 0.5s var(--ease);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -24px;
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes m-bounce {
+  40% {
+    translate: 0 -12px;
+  }
+}
+.m-pin.k1 {
+  --c: var(--orange);
+}
+.m-pin.k2 {
+  --c: var(--teal);
+}
+.m-pin.k3 {
+  --c: var(--lilac);
+}
+.m-pin.k4 {
+  --c: var(--yellow);
+}
+
+/* Hover label above a pin */
+.leaflet-tooltip {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 13px/1.3 var(--body);
+  padding: 5px 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.leaflet-tooltip::before {
+  display: none; /* remove Leaflet's little arrow */
+}
+
+/* ---------------------------------------------------------------------
+   PLACE CARD
+   Slides in from the right. data-k (1 to 4) picks the accent colour,
+   matching the pin colour. .open is toggled by JS.
+   --------------------------------------------------------------------- */
+.m-card[data-k="1"] {
+  --c: var(--orange);
+}
+.m-card[data-k="2"] {
+  --c: var(--teal);
+}
+.m-card[data-k="3"] {
+  --c: var(--lilac);
+}
+.m-card[data-k="4"] {
+  --c: var(--yellow);
+}
+.m-card {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: min(340px, calc(100vw - var(--sw) - 80px));
+  z-index: 1100; /* above the sidebar and map controls */
+  background: var(--c, var(--teal));
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  padding: 14px;
+  color: var(--ink);
+  font-family: var(--body);
+  box-shadow: var(--shadow-hard);
+  /* closed state: parked off-screen and hidden from keyboard/screen readers */
+  translate: 115% 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    translate 0.6s var(--ease),
+    opacity 0.35s ease,
+    visibility 0s 0.6s;
+}
+.m-card.open {
+  translate: 0 0;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    translate 0.6s var(--ease),
+    opacity 0.35s ease,
+    visibility 0s;
+}
+/* Inner column; scrolls if the screen is short */
+.m-card-in {
+  display: grid;
+  gap: 12px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.m-card-in::-webkit-scrollbar {
+  display: none;
+}
+/* When switching place, each block fades up one after the other */
+.m-card-in.swap > * {
+  animation: m-up 0.5s var(--ease) backwards;
+}
+.m-card-in.swap > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.m-card-in.swap > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.m-card-in.swap > :nth-child(4) {
+  animation-delay: 0.18s;
+}
+@keyframes m-up {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+/* Cream panel used for photo, text and info blocks */
+.m-box {
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 14px;
+}
+.m-photo {
+  padding: 8px;
+}
+.m-photo img[hidden] {
+  display: none; /* no photo: the placeholder below shows instead */
+}
+.m-photo img,
+.m-ph {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+/* Placeholder when a place has no photo: striped panel in the accent colour */
+.m-ph {
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.25) 0 10px,
+      transparent 10px 20px
+    ),
+    var(--c);
+}
+.m-ph svg {
+  width: 40px;
+  height: 56px;
+  fill: var(--cream);
+  stroke: none;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2));
+}
+.m-title h2 {
+  font: 28px/1.05 var(--head);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+/* Category shown as a coloured pill */
+.m-title h3 {
+  display: inline-block;
+  font: 14px/1 var(--head);
+  text-transform: uppercase;
+  font-weight: 400;
+  margin: 8px 0 12px;
+  padding: 5px 10px 4px;
+  border-radius: 999px;
+  background: var(--c);
+  letter-spacing: 0.03em;
+}
+.m-title p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3a3333;
+}
+.m-title small {
+  display: block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-style: italic;
+  color: #6b6060;
+}
+/* Hours / price / accessibility rows, separated by dashed lines
+   (same dashed motif as the budget track) */
+.m-info {
+  list-style: none;
+  display: grid;
+  padding: 6px 14px;
+}
+.m-info li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  padding: 9px 0;
+}
+.m-info li + li {
+  border-top: 2px dashed rgba(26, 26, 26, 0.15);
+}
+.m-affluence {
+  padding: 10px 14px 8px;
+}
+.m-affluence-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.m-affluence-head h3 {
+  font: 12px/1.2 var(--head);
+}
+.m-affluence-head span {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.m-affluence-chart {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  height: 72px;
+  margin-top: 8px;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.3);
+}
+.m-affluence-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 3px;
+  height: 100%;
+}
+.m-affluence-bar {
+  display: block;
+  width: min(100%, 16px);
+  height: var(--level);
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--c) 55%, var(--cream));
+}
+.m-affluence-column.current .m-affluence-bar {
+  background: var(--orange);
+}
+.m-affluence-column small {
+  font-size: 9px;
+  line-height: 1;
+}
+/* Default icon style for every icon inside the card (line icons) */
+.m-card svg {
+  flex: none;
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.m-info svg {
+  width: 19px;
+  height: 19px;
+}
+/* Bottom row: main button + favourite */
+.m-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.m-go {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--ink); /* dark = the primary action */
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.m-go svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--cream);
+  transition: transform 0.25s var(--ease);
+}
+.m-go:hover,
+.m-go:focus-visible {
+  background: var(--brown);
+}
+.m-go:hover svg,
+.m-go:focus-visible svg {
+  transform: scale(1.2);
+}
+/* Round buttons: favourite (.m-fav) and close (.m-x) */
+.m-fav,
+.m-x {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--orange);
+  cursor: pointer;
+  transition:
+    /* scale 0.25s var(--ease), */ rotate 0.35s var(--ease);
+}
+.m-fav {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 2px solid var(--ink);
+}
+.m-fav svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--cream);
+  transition: transform 0.25s var(--ease);
+}
+.m-fav svg path {
+  fill: transparent;
+  transition: fill 0.25s var(--ease);
+}
+.m-fav.on svg path {
+  fill: var(--cream); /* favourited = filled heart */
+}
+.m-fav:hover svg {
+  transform: scale(1.2);
+}
+/* Close button sits on the card's top-right corner */
+.m-x {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 32px;
+  height: 32px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 13px;
+  border: 2px solid var(--cream);
+}
+.m-x:hover {
+  scale: 1.12;
+  rotate: 90deg;
+}
+
+/* ---------------------------------------------------------------------
+   SMALL SCREENS
+   Narrower sidebar; the card stretches across the map with a shorter photo.
+   --------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .m-body {
+    --sw: 190px;
+  }
+  .m-top h1 {
+    font-size: 44px;
+  }
+  .m-card {
+    left: calc(var(--sw) + 42px);
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+  .m-photo img,
+  .m-ph {
+    height: 96px;
+  }
+}
+
+/* Respect "reduce motion": no ticker, drops, bounces or slides */
+@media (prefers-reduced-motion: reduce) {
+  .m-vm span {
+    animation: none;
+    translate: 0 0;
+  }
+  .m-pin svg,
+  .m-pin.sel svg,
+  .m-card-in.swap > *,
+  .m-card,
+  .m-card.open,
+  .m-pin svg,
+  .m-cat label,
+  .m-logo,
+  .m-range::after {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   LIVE PINS (live.js): events and murals that "arrive" on the map
+   ===================================================================== */
+
+/* The pin pops in with an overshoot instead of the normal drop */
+.m-live svg {
+  animation: m-live-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+@keyframes m-live-pop {
+  from {
+    scale: 0;
+    translate: 0 -30px;
+  }
+}
+
+/* Expanding ring under the pin, repeated 3 times then gone.
+   It sits at the pin tip (bottom centre of the 20x28 icon). */
+.m-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0 0 -7px -7px;
+  border: 3px solid var(--orange);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: m-ring 1.4s ease-out 0.3s 3;
+}
+@keyframes m-ring {
+  from {
+    opacity: 0.9;
+    scale: 0.3;
+  }
+  to {
+    opacity: 0;
+    scale: 4.5;
+  }
+}
+.m-live.off .m-ring {
+  display: none;
+}
+
+/* Toast: small card at the top of the map saying what just arrived */
+.m-toast {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(320px, calc(100vw - var(--sw, 250px) - 80px));
+  padding: 10px 16px 10px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  text-align: left;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  /* hidden state: above the screen */
+  translate: 0 -140%;
+  opacity: 0;
+  transition:
+    translate 0.5s var(--ease),
+    opacity 0.3s;
+}
+.m-toast.show {
+  translate: 0 0;
+  opacity: 1;
+}
+.m-toast small {
+  display: block;
+  font: 13px/1 var(--head);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #c4551a; /* darker orange: --orange is too pale on cream for small text */
+}
+.m-toast b {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+/* Blinking dot = "live" */
+.m-toast-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 146, 85, 0.35);
+  animation: m-blink 1.2s ease-in-out infinite;
+}
+@keyframes m-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-live svg,
+  .m-ring,
+  .m-toast-dot {
+    animation: none;
+  }
+  .m-ring {
+    display: none;
+  }
+  .m-toast {
+    transition: none;
+  }
+}

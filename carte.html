@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carte - Roch n'Roll</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="main.css" />
+  </head>
+
+  <body class="m-body">
+    <aside class="m-side">
+      <div class="m-top">
+        <a class="m-home" href="index.html" aria-label="Retour à l’accueil">
+          <img class="m-logo" src="assets/logo.png" alt="" />
+          <span>Accueil</span>
+        </a>
+        <p class="m-tag">Tu viens-tu?</p>
+        <h1>Filtres</h1>
+      </div>
+
+      <section class="m-budget">
+        <h2>Budget</h2>
+        <div class="m-range" role="group" aria-label="Budget">
+          <output id="blo"></output><output id="bhi"></output>
+          <input
+            type="range"
+            id="bmin"
+            min="0"
+            max="100"
+            step="5"
+            value="0"
+            aria-label="Budget minimum"
+          />
+          <input
+            type="range"
+            id="bmax"
+            min="0"
+            max="100"
+            step="5"
+            value="100"
+            aria-label="Budget maximum"
+          />
+        </div>
+      </section>
+
+      <section class="m-safety" aria-labelledby="safety-title">
+        <img
+          class="m-safety-icon"
+          src="assets/streetlamp-icon.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="m-safety-copy">
+          <h2 id="safety-title">Rues éclairées</h2>
+          <p>Repère les lampadaires pour privilégier un trajet éclairé.</p>
+        </div>
+        <label class="m-safety-toggle">
+          <input
+            type="checkbox"
+            data-s="lamp"
+            checked
+            aria-label="Afficher les lampadaires sur la carte"
+          />
+          <span aria-hidden="true"></span>
+        </label>
+      </section>
+
+      <section class="m-cat c-orange">
+        <h2>À découvrir</h2>
+        <label
+          ><input type="checkbox" data-s="patri" checked />Sites
+          patrimoniaux</label
+        >
+        <label><input type="checkbox" data-s="mural" checked />Murals</label>
+        <label
+          ><input type="checkbox" data-s="event" checked />Événements</label
+        >
+      </section>
+
+      <section class="m-cat c-teal">
+        <h2>Commerces</h2>
+        <label
+          ><input type="checkbox" data-s="resto" checked />Restaurants &amp;
+          cafés</label
+        >
+        <label><input type="checkbox" data-s="vet" checked />Vêtement</label>
+        <label
+          ><input type="checkbox" data-s="bout" checked />Boutiques
+          spécialisées</label
+        >
+      </section>
+
+      <section class="m-cat c-lilac">
+        <h2>Détente</h2>
+        <label
+          ><input type="checkbox" data-s="parc" checked />Parc &amp; espaces
+          vert</label
+        >
+        <label><input type="checkbox" data-s="toil" checked />Toilette</label>
+        <label
+          ><input type="checkbox" data-s="banc" checked />Banc &amp; aires de
+          repos</label
+        >
+        <label
+          ><input type="checkbox" data-s="fontaine" checked />Fontaine
+          d'eau</label
+        >
+      </section>
+
+      <section class="m-cat c-yellow">
+        <h2>Transport</h2>
+        <label
+          ><input type="checkbox" data-s="pgratuit" checked />Stationnement
+          gratuit</label
+        >
+        <label
+          ><input type="checkbox" data-s="prue" checked />Stationnement sur
+          rue</label
+        >
+        <label
+          ><input type="checkbox" data-s="velo" checked />Supports à
+          vélos</label
+        >
+        <label
+          ><input type="checkbox" data-s="bus" checked />Arrêts d'autobus</label
+        >
+      </section>
+    </aside>
+
+    <div class="m-vm" aria-hidden="true">
+      <span
+        >Renouvelle ta ville et profites des différentes annonces pour trouver
+        ton événement phare, sors en sécurité et surtout n'oublies pas les
+        rabais</span
+      >
+    </div>
+
+    <div id="map"></div>
+
+    <aside
+      class="m-card"
+      id="card"
+      aria-hidden="true"
+      aria-label="Détails du lieu"
+    >
+      <button class="m-x" id="cx" aria-label="Fermer la fiche">&#10005;</button>
+      <div class="m-card-in" id="cin">
+        <div class="m-box m-photo">
+          <img id="cimg" alt="" hidden />
+          <div class="m-ph" id="cph">
+            <svg viewBox="0 0 24 34">
+              <path
+                d="M12 0C5.4 0 0 5.4 0 12c0 9 12 22 12 22s12-13 12-22C24 5.4 18.6 0 12 0z"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="m-box m-title">
+          <h2 id="cn"></h2>
+          <h3 id="cc"></h3>
+          <p id="cd"></p>
+          <small id="cdemo" hidden>Données de démonstration</small>
+        </div>
+        <ul class="m-box m-info">
+          <li>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" /></svg
+            ><span id="ch"></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5"
+              /></svg
+            ><span id="cp"></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="4.5" r="1.6" />
+              <path
+                d="M11 8v6h5l2 5M11 11h5M8.5 11.5A5.5 5.5 0 1 0 15 19"
+              /></svg
+            ><span id="ca"></span>
+          </li>
+        </ul>
+        <section
+          class="m-box m-affluence"
+          aria-label="Heures d'affluence estimées"
+        >
+          <div class="m-affluence-head">
+            <h3>Heures d'affluence estimées</h3>
+            <span id="crowd-now"></span>
+          </div>
+          <div
+            class="m-affluence-chart"
+            id="crowd-chart"
+            role="img"
+            aria-label="Affluence estimée selon l'heure"
+          ></div>
+        </section>
+        <div class="m-actions">
+          <a class="m-go" id="cgo" target="_blank" rel="noopener"
+            ><svg viewBox="0 0 24 24">
+              <path d="M21 3 3 10.5l7 2.5 2.5 7z" /></svg
+            >Voir l'itinéraire</a
+          >
+          <button
+            class="m-fav"
+            id="cfav"
+            aria-pressed="false"
+            aria-label="Ajouter aux favoris"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 20.5S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.500 2c0 6-8.500 11.500-8.500 11.500z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="lamp-data.js"></script>
+    <script src="live.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const map = L.map("map", { zoomControl: false });
+      L.control.zoom({ position: "bottomleft" }).addTo(map);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap",
+      }).addTo(map);
+      const poly = L.polygon(POLY, {
+        color: "#0d5c68",
+        weight: 5,
+        lineJoin: "round",
+        fillColor: "#77B2B9",
+        fillOpacity: 0.22,
+        className: "m-poly",
+        interactive: false,
+      }).addTo(map);
+      map.fitBounds(poly.getBounds(), { padding: [40, 40] });
+
+      const LABEL = {
+        patri: "Sites patrimoniaux",
+        resto: "Restaurants & cafés",
+        vet: "Vêtement",
+        bout: "Boutiques spécialisées",
+        parc: "Parc & espaces vert",
+        pgratuit: "Stationnement",
+      };
+      const pin =
+        '<svg viewBox="0 0 24 34"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 22 12 22s12-13 12-22C24 5.4 18.6 0 12 0z"/></svg>';
+      let favs = new Set();
+      try {
+        favs = new Set(JSON.parse(localStorage.getItem("rr-fav") || "[]"));
+      } catch (e) {}
+      let sel = null;
+      let showAllEvents = false;
+
+      // ---- épingles ----
+      const markers = POIS.flatMap(
+        ([lat, lng, name, k, sub, lo, hi, desc, hours, acc], i) => {
+          if (!isInsideSaintRoch(lat, lng)) return [];
+          const m = L.marker([lat, lng], {
+            title: name,
+            riseOnHover: true,
+            icon: L.divIcon({
+              className: "m-pin k" + k,
+              html: pin.replace("<svg", `<svg style="--dl:${(i % 40) * 14}ms"`),
+              iconSize: [20, 28],
+              iconAnchor: [10, 28],
+            }),
+          }).addTo(map);
+          Object.assign(m, {
+            id: i,
+            k,
+            sub,
+            lo: lo ?? 0,
+            hi: hi ?? 0,
+            d: { name, k, sub, lo, hi, desc, hours, acc, lat, lng },
+          });
+          m.on("click", () => openCard(m));
+          return [m];
+        },
+      );
+
+      const lampMarkers = LAMP_POSITIONS.flatMap(([lat, lng], i) => {
+        if (!isInsideSaintRoch(lat, lng)) return [];
+        return [
+          L.circleMarker([lat, lng], {
+            radius: 4,
+            color: "#173c39",
+            weight: 1,
+            fillColor: "#f0c84b",
+            fillOpacity: 0.9,
+          }).bindTooltip(`Lampadaire ${i + 1}`),
+        ];
+      });
+
+      // ---- fiche ----
+      const card = $("card"),
+        cin = $("cin");
+      function openCard(m) {
+        const d = m.d;
+        if (sel) {
+          sel.getElement().classList.remove("sel");
+          sel.setZIndexOffset(0);
+        }
+        sel = m;
+        m.getElement().classList.add("sel");
+        m.setZIndexOffset(1000);
+        $("cn").textContent = d.name;
+        $("cc").textContent = LABEL[d.sub];
+        $("cd").textContent = d.desc;
+        $("cdemo").hidden = d.k !== 2;
+        $("ch").textContent = d.hours;
+        $("cp").textContent =
+          d.lo == null
+            ? "Tarif non précisé"
+            : d.hi === 0
+              ? "Gratuit"
+              : `Environ ${d.lo}-${d.hi}$`;
+        $("ca").textContent =
+          d.acc == null
+            ? "Accessibilité à confirmer"
+            : d.acc
+              ? "Accessible"
+              : "Accès limité";
+        renderAffluence(d.sub);
+        $("cgo").href =
+          `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`;
+        setFav();
+        card.dataset.k = d.k;
+        cin.scrollTop = 0;
+        cin.classList.remove("swap");
+        void cin.offsetWidth;
+        cin.classList.add("swap");
+        card.classList.add("open");
+        card.setAttribute("aria-hidden", "false");
+        const z = map.getZoom(),
+          shift = card.offsetWidth / 2 + 18;
+        map.panTo(
+          map.unproject(map.project([d.lat, d.lng], z).add([shift, 0]), z),
+          { duration: 0.6 },
+        );
+      }
+      function openLiveCard(poi, marker) {
+        const [lat, lng, name, k, sub, lo, hi, desc, hours, acc] = poi;
+        Object.assign(marker, {
+          id: `live-${name}`,
+          k,
+          sub,
+          lo,
+          hi,
+          d: { lat, lng, name, k, sub, lo, hi, desc, hours, acc },
+        });
+        openCard(marker);
+      }
+      function renderAffluence(category) {
+        const profiles = {
+          resto: [42, 86, 48, 72, 58, 24],
+          vet: [28, 62, 58, 44, 25, 10],
+          bout: [35, 72, 54, 48, 27, 10],
+          parc: [18, 36, 68, 61, 42, 16],
+        };
+        const hours = [12, 14, 16, 18, 20, 22];
+        const values = profiles[category] || [25, 42, 52, 48, 32, 14];
+        const currentHour = new Date().getHours();
+        const currentIndex = hours.reduce(
+          (closest, hour, index) =>
+            Math.abs(hour - currentHour) <
+            Math.abs(hours[closest] - currentHour)
+              ? index
+              : closest,
+          0,
+        );
+        const value = values[currentIndex];
+        const level =
+          value >= 70 ? "Très occupé" : value >= 45 ? "Modéré" : "Peu occupé";
+        const chart = $("crowd-chart");
+        chart.replaceChildren(
+          ...hours.map((hour, index) => {
+            const column = document.createElement("div");
+            column.className =
+              "m-affluence-column" + (index === currentIndex ? " current" : "");
+            const bar = document.createElement("span");
+            bar.className = "m-affluence-bar";
+            bar.style.setProperty("--level", `${values[index]}%`);
+            const label = document.createElement("small");
+            label.textContent = `${hour}h`;
+            column.append(bar, label);
+            return column;
+          }),
+        );
+        $("crowd-now").textContent = `${hours[currentIndex]} h · ${level}`;
+        chart.setAttribute(
+          "aria-label",
+          `Affluence estimée : ${hours.map((hour, index) => `${hour} h, ${values[index]} %`).join("; ")}`,
+        );
+      }
+      function closeCard() {
+        card.classList.remove("open");
+        card.setAttribute("aria-hidden", "true");
+        if (sel) {
+          sel.getElement().classList.remove("sel");
+          sel.setZIndexOffset(0);
+          sel = null;
+        }
+      }
+      function setFav() {
+        const on = sel && favs.has(sel.id),
+          b = $("cfav");
+        b.classList.toggle("on", !!on);
+        b.setAttribute("aria-pressed", !!on);
+        b.setAttribute(
+          "aria-label",
+          on ? "Retirer des favoris" : "Ajouter aux favoris",
+        );
+      }
+      $("cx").onclick = closeCard;
+      map.on("click", closeCard);
+      document.addEventListener(
+        "keydown",
+        (e) => e.key === "Escape" && closeCard(),
+      );
+      $("cfav").onclick = () => {
+        if (!sel) return;
+        favs.has(sel.id) ? favs.delete(sel.id) : favs.add(sel.id);
+        try {
+          localStorage.setItem("rr-fav", JSON.stringify([...favs]));
+        } catch (e) {}
+        setFav();
+      };
+
+      // ---- filtres (catégories + budget) ----
+      const boxes = [
+          ...document.querySelectorAll(".m-cat input, .m-safety input"),
+        ],
+        bmin = $("bmin"),
+        bmax = $("bmax");
+      function apply() {
+        const on = new Set(
+          boxes.filter((b) => b.checked).map((b) => b.dataset.s),
+        );
+        const a = +bmin.value,
+          b = +bmax.value;
+        markers.forEach((m) => {
+          const show =
+              on.has(m.sub) &&
+              (showAllEvents || m.sub !== "event") &&
+              m.hi >= a &&
+              (b >= 100 || m.lo <= b),
+            el = m.getElement();
+          el.classList.toggle("off", !show);
+          el.tabIndex = show ? 0 : -1;
+          if (!show && m === sel) closeCard();
+        });
+        lampMarkers.forEach((m) => {
+          if (on.has("lamp")) {
+            if (!map.hasLayer(m)) m.addTo(map);
+          } else {
+            map.removeLayer(m);
+          }
+        });
+      }
+      function range(e) {
+        let a = +bmin.value,
+          b = +bmax.value;
+        if (a > b)
+          e.target === bmin ? (bmin.value = a = b) : (bmax.value = b = a);
+        bmax.style.zIndex = a >= 50 ? 1 : 3; // le curseur du dessus reste atteignable
+        const lo = $("blo"),
+          hi = $("bhi");
+        lo.textContent = a + "$";
+        hi.textContent = b >= 100 ? "100$+" : b + "$";
+        lo.style.setProperty("--p", a / 100);
+        hi.style.setProperty("--p", b / 100);
+        apply();
+      }
+      boxes.forEach((b) =>
+        b.addEventListener("change", () => {
+          if (b.dataset.s === "event") showAllEvents = true;
+          apply();
+        }),
+      );
+      [bmin, bmax].forEach((i) => i.addEventListener("input", range));
+      range({ target: bmax });
+    </script>
+  </body>
+</html>
